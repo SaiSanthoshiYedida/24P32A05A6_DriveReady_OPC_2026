@@ -1,163 +1,103 @@
-# \# Day 1 - AI Chatbot Experiments
+# Day 1 - AI Chatbot
 
-# 
+## Project Introduction
 
-# \## Project: Sweet Crumbs Home Bakery AI Assistant
+In this project, I created an AI chatbot for a home bakery called **Sweet Crumbs** using Python and the Groq API.
 
-# 
+The chatbot helps customers get information about cakes, prices, eggless options, and order requirements.
 
-# \### Objective
+## Technologies Used
 
-# To build a simple AI chatbot using Python and Groq API.
+- Python
+- Groq API
+- GPT-OSS-20B
+- python-dotenv
 
-# 
+## Business Details
+    
+| Cake | Price |
+|---|---:|
+| Plum Cake | Rs. 500 |
+| Chocolate Cake | Rs. 650 |
+| Cupcake | Rs. 80 |
 
-# \### Technologies Used
+- All cakes are available in eggless versions.
+- Orders must be placed at least 24 hours in advance.
 
-# \- Python
+## Experiments
 
-# \- Groq API
+### 1. Temperature Comparison
 
-# \- GPT-OSS-20B Model
+I tested the chatbot using two temperature values: 0.2 and 1.2.
 
-# \- VS Code
+- At 0.2, the chatbot gave almost the same answer every time.
+- At 1.2, it generated different and creative answers.
 
-# 
+**Learning:** Low temperature gives consistent answers, while high temperature gives more variety.
 
-# \## Experiment 1: Temperature Comparison
+### 2. Hallucination Test
 
-# 
+I asked the chatbot: "Do you deliver to Kakinada?"
 
-# \*\*Temperature 0.2:\*\*
+The chatbot said that delivery was available, even though this information was not provided.
 
-# \- Generated the same tagline in all three attempts.
+**Learning:** AI sometimes gives incorrect information confidently. This is called hallucination.
 
-# \- Responses were consistent.
+### 3. Memory Test
 
-# 
+I told the chatbot, "My name is Ravi."
 
-# \*\*Temperature 1.2:\*\*
+- In a separate API call, it could not remember my name.
+- When I included the previous conversation, it correctly remembered my name.
 
-# \- Generated different taglines.
+**Learning:** Conversation history helps AI remember previous messages.
 
-# \- Responses were more creative.
+### 4. Token Comparison
 
-# 
+I asked the same question in English and Telugu.
 
-# \*\*Conclusion:\*\* Low temperature gives consistent responses, while high temperature gives creative responses.
+| Language | Prompt Tokens | Completion Tokens | Total Tokens |
+|---|---:|---:|---:|
+| English | 194 | 80 | 274 |
+| Telugu | 195 | 81 | 276 |
 
-# 
+**Learning:** Different languages can use different numbers of tokens.
 
-# \## Experiment 2: Hallucination Test
+### 5. Business AI Assistant
 
-# 
+I asked three customer questions:
 
-# \*\*Question:\*\* Do you deliver to Kakinada?
+1. What cakes do you sell?
+2. What is the price of a chocolate cake?
+3. Can I get an eggless cake today evening?
 
-# 
+The chatbot correctly provided cake prices, explained eggless availability, and followed the 24-hour advance-order rule.
 
-# \*\*Observation:\*\*
+**Learning:** An AI chatbot can help businesses answer common customer questions.
 
-# \- AI replied that Sweet Crumbs delivers to Kakinada.
+## How to Run
 
-# \- But delivery information was not provided in the business facts.
+1. Install the required packages:
 
-# \- AI invented information.
+```bash
+pip install groq python-dotenv
+```
 
-# 
+2. Add your Groq API key to the `.env` file:
 
-# \*\*Conclusion:\*\* This is called AI hallucination.
+```env
+GROQ_API_KEY=your_api_key
+```
 
-# 
+3. Run the program:
 
-# \## Experiment 3: Memory Test
+```bash
+python Day-1/task.py
+```
 
-# 
+4. Select an experiment from the menu.
 
-# \*\*Part A: Separate API Calls\*\*
+## Conclusion
 
-# \- First, AI was told: My name is Ravi.
-
-# \- In the second API call, AI could not remember the name.
-
-# 
-
-# \*\*Part B: Conversation History Included\*\*
-
-# \- Both messages were included in the conversation history.
-
-# \- AI correctly answered: Your name is Ravi.
-
-# 
-
-# \*\*Conclusion:\*\* AI needs conversation history to remember previous messages.
-
-# 
-
-# \## Experiment 4: Token Comparison
-
-# 
-
-# \*\*English Question:\*\* What is the price of a chocolate cake?
-
-# \- Prompt tokens: 194
-
-# \- Completion tokens: 80
-
-# \- Total tokens: 274
-
-# 
-
-# \*\*Telugu Question:\*\* What is the price of a chocolate cake? (చాక్లెట్ కేక్ ధర ఎంత?)
-
-# \- Prompt tokens: 195
-
-# \- Completion tokens: 81
-
-# \- Total tokens: 276
-
-# 
-
-# \*\*Conclusion:\*\* Telugu used one more prompt token than English in this experiment.
-
-# 
-
-# \## Experiment 5: Business AI Assistant
-
-# 
-
-# \*\*Question 1:\*\* What cakes do you sell?
-
-# \- Plum Cake: Rs. 500
-
-# \- Chocolate Cake: Rs. 650
-
-# \- Both have eggless versions.
-
-# 
-
-# \*\*Question 2:\*\* What is the price of a chocolate cake?
-
-# \- AI correctly answered Rs. 650.
-
-# 
-
-# \*\*Question 3:\*\* Can I get an eggless cake today evening?
-
-# \- AI explained that 24 hours' advance notice is required.
-
-# \- It did not promise an order for the same evening.
-
-# 
-
-# \*\*Conclusion:\*\* The chatbot successfully answered customer questions using business facts.
-
-# 
-
-# \## Overall Conclusion
-
-# 
-
-# I learned about temperature, hallucination, conversation memory, token usage and business AI assistants through these five experiments.
-
+I learned how to create an AI chatbot and understood temperature, hallucination, memory, token usage, and how AI can help a real business.
 
